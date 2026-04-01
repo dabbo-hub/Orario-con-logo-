@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Orario Sala 2026 - Hotel San Valentino</title>
+
+<style>
+:root {
+  /* Palette estratta dal logo */
+  --hotel-blue: #0055a5; /* Il blu reale dello stemma */
+  --hotel-gold: #d4af37; /* L'oro delle stelle e del leone */
+  --bg: #f8fafc;
+  --text: #1e293b;
+  --border: #e2e8f0;
+  
+  /* Colori Mansioni Modernizzati */
+  --caffetteria: #fef3c7; --caff-text: #92400e;
+  --ambra: #f3e8ff; --ambra-text: #6b21a8;
+  --riposo: #fee2e2; --rip-text: #991b1b;
+  --buffet: #e0f2fe; --buff-text: #075985;
+  --fuori: #fdf9c3; --fuori-text: #854d0e;
+  --tre: #dcfce7; --tre-text: #166534;
+}
+
+body { 
+  font-family: 'Inter', system-ui, -apple-system, sans-serif; 
+  background: var(--bg); 
+  color: var(--text);
+  margin: 0;
+  padding: 30px 15px;
+}
+
+.container { max-width: 1200px; margin: 0 auto; }
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 25px;
+  background: white;
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+}
+
+.brand { display: flex; align-items: center; gap: 20px; }
+
+/* Inserisci qui il percorso del tuo file logo */
+.logo-img { height: 75px; object-fit: contain; }
+
+h1 { 
+  font-size: 1.4rem; 
+  font-weight: 700; 
+  color: var(--hotel-blue); 
+  margin: 0;
+  border-left: 3px solid var(--hotel-gold);
+  padding-left: 15px;
+}
+
+.topbar { display: flex; gap: 8px; }
+
+button {
+  padding: 10px 15px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: white;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+button:hover { background: #f8fafc; border-color: var(--hotel-blue); color: var(--hotel-blue); }
+
+button.primary {
+  background: var(--hotel-blue);
+  color: white;
+  border: none;
+}
+
+button.primary:hover { background: #003d7a; transform: translateY(-1px); }
+
+.card {
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 10px 15px -3px rgba(0,0,0,0.1);
+  overflow: hidden;
+  border: 1px solid var(--border);
+}
+
+#labelSettimana {
+  padding: 15px 25px;
+  background: var(--hotel-blue);
+  color: white;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}
+
+table { width: 100%; border-collapse: collapse; }
+
+th {
+  background: #f1f5f9;
+  padding: 14px;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  color: #475569;
+  border-bottom: 2px solid var(--border);
+}
+
+td { padding: 0; border-bottom: 1px solid var(--border); border-right: 1px solid #f1f5f9; }
+
+.nome-cell { background: #fafafa; width: 180px; }
+
+input {
+  width: 100%;
+  height: 50px;
+  border: none;
+  text-align: center;
+  background: transparent;
+  font-size: 0.9rem;
+  outline: none;
+}
+
+input:focus { background: rgba(212, 175, 55, 0.1) !important; box-shadow: inset 0 -2px 0 var(--hotel-gold); }
+
+.nome-cell input { font-weight: 700; text-align: left; padding-left: 20px; color: var(--hotel-blue); }
+
+/* COLORI MANSIONI */
+.caffetteria { background: var(--caffetteria) !important; color: var(--caff-text); font-weight: 500; }
+.ambra { background: var(--ambra) !important; color: var(--ambra-text); font-weight: 500; }
+.riposo { background: var(--riposo) !important; color: var(--rip-text); font-weight: 700; }
+.buffet { background: var(--buffet) !important; color: var(--buff-text); font-weight: 500; }
+.fuori { background: var(--fuori) !important; color: var(--fuori-text); font-weight: 500; }
+.tre { background: var(--tre) !important; color: var(--tre-text); font-weight: 500; }
+
+@media print {
+  .topbar, button { display: none !important; }
+  body { padding: 0; }
+  .card { box-shadow: none; border: 1px solid #ddd; }
+  header { box-shadow: none; border-bottom: 2px solid var(--hotel-blue); }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+  <header>
+    <div class="brand">
+      <!-- Inserisci qui l'immagine del logo che hai incollato -->
+      <img src="logo-san-valentino.png" alt="Hotel San Valentino" class="logo-img">
+      <h1>Orario Sala</h1>
+    </div>
+    <div class="topbar">
+      <button onclick="prevSettimana()">⬅️</button>
+      <button onclick="nextSettimana()">➡️</button>
+      <button onclick="nuovaSettimana()" class="primary">➕ Settimana</button>
+      <button onclick="aggiungiDipendente()">👤 Dipendente</button>
+      <button onclick="aggiungiMansione()">🛠️ Mansione</button>
+      <button onclick="window.print()">📄 PDF</button>
+    </div>
+  </header>
+
+  <div class="card">
+    <div id="labelSettimana">Caricamento...</div>
+    <table>
+      <thead>
+        <tr>
+          <th>Dipendente</th>
+          <th>Lunedì <br><small id="d0"></small></th>
+          <th>Martedì <br><small id="d1"></small></th>
+          <th>Mercoledì <br><small id="d2"></small></th>
+          <th>Giovedì <br><small id="d3"></small></th>
+          <th>Venerdì <br><small id="d4"></small></th>
+          <th>Sabato <br><small id="d5"></small></th>
+          <th>Domenica <br><small id="d6"></small></th>
+        </tr>
+      </thead>
+      <tbody id="corpo"></tbody>
+    </table>
+  </div>
+</div>
+
+<datalist id="mansioniList"></datalist>
+
+<script>
+// LOGICA JS ORIGINALE (con piccoli fix estetici)
+let mansioni = JSON.parse(localStorage.getItem("mansioni")) || [
+  "Caffetteria", "Ambra", "Riposo", "Buffet", "Fuori Lunch", "Tre Turni"
+];
+
+let archivio = JSON.parse(localStorage.getItem("orarioMulti")) || [];
+let settimanaCorrente = 0;
+
+if (archivio.length === 0) { archivio.push(creaSettimana(new Date())); }
+
+function creaSettimana(dataBase) {
+  let base = new Date(dataBase);
+  let day = base.getDay();
+  let diff = base.getDate() - day + (day == 0 ? -6 : 1);
+  base.setDate(diff);
+  return { start: base.toISOString(), dipendenti: [] };
+}
+
+function aggiornaDate() {
+  let base = new Date(archivio[settimanaCorrente].start);
+  let fine = new Date(base);
+  fine.setDate(base.getDate()+6);
+
+  document.getElementById("labelSettimana").innerText = 
+    "Programmazione: " + base.toLocaleDateString('it-IT') + " — " + fine.toLocaleDateString('it-IT');
+
+  for (let i=0;i<7;i++) {
+    let d = new Date(base);
+    d.setDate(base.getDate()+i);
+    document.getElementById("d"+i).innerText = d.getDate()+"/"+(d.getMonth()+1);
+  }
+}
+
+function getClasse(turno) {
+  if (!turno) return "";
+  turno = turno.toLowerCase();
+  if (turno.includes("caff")) return "caffetteria";
+  if (turno.includes("ambra")) return "ambra";
+  if (turno.includes("rip")) return "riposo";
+  if (turno.includes("buffet")) return "buffet";
+  if (turno.includes("fuori")) return "fuori";
+  if (turno.includes("tre")) return "tre";
+  return "";
+}
+
+function render() {
+  let corpo = document.getElementById("corpo");
+  corpo.innerHTML = "";
+  let settimana = archivio[settimanaCorrente];
+
+  settimana.dipendenti.forEach((d,i)=>{
+    let tr = document.createElement("tr");
+    let tdNome = document.createElement("td");
+    tdNome.className="nome-cell";
+    tdNome.innerHTML = `<input value="${d.nome}" onchange="salvaNome(${i},this.value)" placeholder="Nome...">`;
+    tr.appendChild(tdNome);
+
+    for (let g=0;g<7;g++) {
+      let turno = d.turni[g] || "";
+      let td = document.createElement("td");
+      td.className = getClasse(turno);
+      td.innerHTML = `<input list="mansioniList" value="${turno}" onchange="salvaTurno(${i},${g},this.value)">`;
+      tr.appendChild(td);
+    }
+    corpo.appendChild(tr);
+  });
+  caricaMansioni(); aggiornaDate(); salva();
+}
+
+function caricaMansioni() {
+  let dl = document.getElementById("mansioniList");
+  dl.innerHTML = "";
+  mansioni.forEach(m => {
+    let opt = document.createElement("option"); opt.value = m; dl.appendChild(opt);
+  });
+}
+
+function aggiungiMansione() {
+  let nuova = prompt("Nuova mansione o turno:");
+  if (nuova) {
+    mansioni.push(nuova.trim());
+    localStorage.setItem("mansioni", JSON.stringify(mansioni));
+    render();
+  }
+}
+
+function nextSettimana(){ if(settimanaCorrente < archivio.length-1) { settimanaCorrente++; render(); } }
+function prevSettimana(){ if(settimanaCorrente > 0) { settimanaCorrente--; render(); } }
+
+function nuovaSettimana(){
+  let ultima = archivio[archivio.length-1];
+  let nuovaData = new Date(ultima.start);
+  nuovaData.setDate(nuovaData.getDate()+7);
+  let nuova = creaSettimana(nuovaData);
+  nuova.dipendenti = ultima.dipendenti.map(d => ({ nome: d.nome, turni: ["","","","","","",""] }));
+  archivio.push(nuova);
+  settimanaCorrente = archivio.length-1;
+  render();
+}
+
+function aggiungiDipendente(){
+  let nome = prompt("Nome dipendente:");
+  if(nome) {
+    archivio[settimanaCorrente].dipendenti.push({ nome: nome, turni: ["","","","","","",""] });
+    render();
+  }
+}
+
+function salvaNome(i,val){ archivio[settimanaCorrente].dipendenti[i].nome=val; salva(); }
+function salvaTurno(i,g,val){ archivio[settimanaCorrente].dipendenti[i].turni[g]=val; render(); }
+function salva(){ localStorage.setItem("orarioMulti",JSON.stringify(archivio)); }
+
+render();
+</script>
+
+</body>
+</html>
